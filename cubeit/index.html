@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cube Calculator</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #f5f5f5;
+}
+.container {
+    text-align: center;
+}
+.controls {
+    display: flex;
+    gap: 15px;
+}
+input {
+    width: 250px;
+    padding: 15px;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    color: white;
+    background: #4285f4;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover {
+    opacity: 0.9;
+}
+#result {
+    margin-top: 30px;
+    font-size: 28px;
+    font-weight: bold;
+}
+.error {
+    color: red;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="controls">
+        <input type="number" id="numberInput" placeholder="enter number...">
+        <button id="cubeBtn">Cube</button>
+    </div>
+    <div id="result">Enter something!</div>
+</div>
+<script>
+const input = document.getElementById('numberInput');
+const button = document.getElementById('cubeBtn');
+const result = document.getElementById('result');
+
+button.addEventListener('click', () => {
+    if (input.value === '') {
+        result.textContent = 'Enter something!';
+        result.className = 'error';
+        return;
+    }
+
+    const number = Number(input.value);
+    const cube = number ** 3;
+
+    result.textContent = `${number}³ = ${cube}`;
+    result.className = '';
+});
+</script>
+</body>
+</html>
